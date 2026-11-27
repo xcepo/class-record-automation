@@ -1,0 +1,28 @@
+name: Build macOS (Apple Silicon)
+
+on: workflow_dispatch
+
+jobs:
+  mac-arm64:
+    runs-on: macos-14 # Apple Silicon runner
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        working-directory: desktop
+        run: python3 -m pip install -r requirements-mac.txt
+      - name: Build
+        working-directory: desktop
+        run: bash build_mac.sh
+      - name: Smoke test
+        run: |
+          ./release/ClassRecordAutomation-mac-arm64 &
+          sleep 15
+          curl -sf http://127.0.0.1:8000/api/status
+          kill %1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ClassRecordAutomation-mac-arm64
+          path: release/ClassRecordAutomation-mac-arm64.zip

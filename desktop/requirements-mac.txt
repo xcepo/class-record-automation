@@ -1,0 +1,7 @@
+flask
+flask-livereload
+pandas
+openpyxl
+pyautogui
+pyinstaller
+rapidfuzz

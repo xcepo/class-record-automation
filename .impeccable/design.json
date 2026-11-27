@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-27T18:30:00+08:00",
+  "title": "Design System: Class Record Automation",
+  "extensions": {
+    "colorMeta": {
+      "team-red": { "role": "primary", "displayName": "Team Red", "tonalRamp": ["oklch(20% 0.08 22)", "oklch(30% 0.13 22)", "oklch(40% 0.17 22)", "oklch(51% 0.2 22)", "oklch(62% 0.18 22)", "oklch(73% 0.13 22)", "oklch(85% 0.07 22)", "oklch(95% 0.02 22)"] },
+      "team-blue": { "role": "primary", "displayName": "Team Blue", "tonalRamp": ["oklch(20% 0.07 260)", "oklch(30% 0.11 260)", "oklch(41% 0.15 260)", "oklch(51% 0.16 260)", "oklch(62% 0.13 260)", "oklch(73% 0.09 260)", "oklch(85% 0.05 260)", "oklch(95% 0.015 260)"] },
+      "team-green": { "role": "primary", "displayName": "Team Green", "tonalRamp": ["oklch(20% 0.05 152)", "oklch(30% 0.08 152)", "oklch(41% 0.11 152)", "oklch(51% 0.13 152)", "oklch(62% 0.13 152)", "oklch(74% 0.11 152)", "oklch(86% 0.06 152)", "oklch(95% 0.02 152)"] },
+      "team-yellow": { "role": "primary", "displayName": "Team Yellow", "tonalRamp": ["oklch(25% 0.05 85)", "oklch(37% 0.08 85)", "oklch(50% 0.11 85)", "oklch(63% 0.14 85)", "oklch(74% 0.16 85)", "oklch(81% 0.16 85)", "oklch(89% 0.1 85)", "oklch(96% 0.04 85)"] },
+      "scoreboard": { "role": "neutral", "displayName": "Scoreboard", "tonalRamp": ["oklch(15% 0.008 265)", "oklch(21% 0.008 265)", "oklch(31% 0.01 265)", "oklch(43% 0.012 265)", "oklch(56% 0.012 265)", "oklch(70% 0.01 265)", "oklch(84% 0.008 265)", "oklch(95% 0.004 265)"] },
+      "gym-floor": { "role": "neutral", "displayName": "Gym Floor" }
+    },
+    "typographyMeta": {
+      "tally": { "displayName": "Tally", "purpose": "Scoreboard counts only." },
+      "step-number": { "displayName": "Step number", "purpose": "1A / 1B / 2 beside step titles." },
+      "body": { "displayName": "Body", "purpose": "Hints, instructions, messages." }
+    },
+    "shadows": [
+      { "name": "panel-rest", "value": "0 1px 2px rgba(22, 24, 29, 0.06)", "purpose": "Every step panel at rest." },
+      { "name": "panel-current", "value": "0 18px 36px rgba(22, 24, 29, 0.16)", "purpose": "The step to do next, lifted 10px." }
+    ],
+    "motion": [
+      { "name": "lift", "value": "420ms cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Current-step lift; the one authored moment." },
+      { "name": "tally", "value": "300ms ease-out", "purpose": "Tally lighting up when counts arrive." }
+    ],
+    "breakpoints": [
+      { "name": "tablet", "value": "1080px" },
+      { "name": "phone", "value": "720px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button (team)",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Each step's main action, filled with its team colour.",
+      "html": "<button class=\"ds-btn\">Match &amp; Sort</button>",
+      "css": ".ds-btn { --team: #0b4ea2; min-height: 44px; padding: 10px 18px; font: 700 14px/1.2 Lexend, 'Segoe UI', sans-serif; color: #fff; background: var(--team); border: 2px solid var(--team); border-radius: 6px; cursor: pointer; transition: filter 140ms ease-out; } .ds-btn:hover { filter: brightness(0.88); } .ds-btn:focus-visible { outline: 3px solid #f6b800; outline-offset: 2px; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Downloads and the bookmarklet.",
+      "html": "<button class=\"ds-btn-secondary\">Ordered list</button>",
+      "css": ".ds-btn-secondary { min-height: 44px; padding: 10px 18px; font: 700 14px/1.2 Lexend, 'Segoe UI', sans-serif; color: #16181d; background: transparent; border: 2px solid #16181d; border-radius: 6px; cursor: pointer; } .ds-btn-secondary:hover { background: #f5f6f8; } .ds-btn-secondary:focus-visible { outline: 3px solid #f6b800; outline-offset: 2px; }"
+    },
+    {
+      "name": "Stop Button",
+      "kind": "button",
+      "refersTo": "button-stop",
+      "description": "Interrupts encoding; always alone in its row.",
+      "html": "<button class=\"ds-btn-stop\">Stop</button>",
+      "css": ".ds-btn-stop { min-height: 44px; padding: 10px 18px; font: 700 14px/1.2 Lexend, 'Segoe UI', sans-serif; color: #c8102e; background: transparent; border: 2px solid #c8102e; border-radius: 6px; cursor: pointer; } .ds-btn-stop:hover { background: #fdeef0; } .ds-btn-stop:focus-visible { outline: 3px solid #f6b800; outline-offset: 2px; }"
+    },
+    {
+      "name": "Scoreboard Tally",
+      "kind": "custom",
+      "description": "Signature: one count on the dark scoreboard.",
+      "html": "<div class=\"ds-tally\"><strong>02</strong><span>Missing</span></div>",
+      "css": ".ds-tally { display: inline-block; padding: 18px 36px; background: #14161a; text-align: center; } .ds-tally strong { display: block; font: 900 84px/1 'Big Shoulders Display', 'Arial Narrow', sans-serif; color: #ff6b7d; } .ds-tally span { display: block; margin-top: 4px; font: 600 12px Lexend, sans-serif; letter-spacing: 0.08em; text-transform: uppercase; color: #b6bac2; }"
+    },
+    {
+      "name": "Step Panel",
+      "kind": "card",
+      "refersTo": "step-panel",
+      "description": "A step with its team strip; lifted when current.",
+      "html": "<section class=\"ds-step\"><h2><span>1B</span>Match &amp; Sort</h2><p>Puts a messy class record in AMAES order.</p></section>",
+      "css": ".ds-step { --team: #0b4ea2; max-width: 360px; padding: 0 26px 26px; background: #fff; border-top: 8px solid var(--team); box-shadow: 0 18px 36px rgba(22,24,29,.16); font: 400 15px/1.55 Lexend, sans-serif; color: #16181d; } .ds-step h2 { display: flex; gap: 10px; align-items: baseline; margin: 0; padding: 22px 0 10px; font-size: 20px; } .ds-step h2 span { font: 900 32px/1 'Big Shoulders Display', sans-serif; color: var(--team); } .ds-step p { margin: 0; color: #545a65; font-size: 14px; }"
+    },
+    {
+      "name": "Done Mark",
+      "kind": "chip",
+      "refersTo": "done-mark",
+      "description": "Printed mark on a finished step.",
+      "html": "<span class=\"ds-done\"><svg viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" width=\"14\" height=\"14\"><path d=\"M3 8.5l3.2 3L13 4.5\"/></svg>Done</span>",
+      "css": ".ds-done { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; font: 700 12px Lexend, sans-serif; letter-spacing: 0.08em; text-transform: uppercase; color: #f3f4f6; background: #14161a; border-radius: 4px; }"
+    },
+    {
+      "name": "File Input",
+      "kind": "input",
+      "refersTo": "file-input",
+      "description": "Excel and name-list pickers.",
+      "html": "<input class=\"ds-file\" type=\"file\" />",
+      "css": ".ds-file { width: 320px; padding: 10px; font: 14px Lexend, sans-serif; color: #545a65; background: #f5f6f8; border: 1px solid #d5d9e0; border-radius: 6px; } .ds-file::file-selector-button { margin-right: 12px; padding: 8px 12px; font: 600 13px Lexend, sans-serif; color: #fff; background: #16181d; border: 0; border-radius: 4px; } .ds-file:focus-visible { outline: 3px solid #f6b800; outline-offset: 2px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Intramurals Scoreboard",
+    "overview": "The counts a teacher needs before encoding sit painted large on one dark scoreboard; each step wears an intramurals team colour. The world lends type, palette, density and the scoreboard; controls stay standard web controls.",
+    "keyCharacteristics": ["Dark scoreboard with jersey-numeral tallies", "Square white step panels with team strips", "Current step lifted, finished steps marked Done", "Stop isolated under a dashed rule"],
+    "rules": [
+      { "name": "The Tally Rule", "body": "Green matched, red missing, yellow ready; no data or zero stays unlit grey.", "section": "colors" },
+      { "name": "The Team Rule", "body": "Each step owns one team colour for its strip, number and primary button.", "section": "colors" },
+      { "name": "The Numerals Rule", "body": "Big Shoulders is for counts and step numbers only.", "section": "typography" }
+    ],
+    "dos": ["Keep the scoreboard the only dark surface.", "Name missing students wherever the missing count appears in a panel."],
+    "donts": ["No cream or beige grounds.", "No side stripes on panels or messages.", "No kickers above headings.", "Never put Stop beside another action."]
+  }
+}

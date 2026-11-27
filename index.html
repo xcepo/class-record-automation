@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Class Record Automation</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@900&family=Lexend:wght@400;600;700&display=swap" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="board">
+      <div>
+        <h1>Class Record Automation</h1>
+        <p>Runs in your browser. Files stay on this computer.</p>
+      </div>
+      <div class="tally ok"><strong id="tMatched" class="empty">--</strong><span>Matched</span></div>
+      <div class="tally miss"><strong id="tMissing" class="empty">--</strong><span>Missing</span></div>
+      <div class="tally ready"><strong id="tReady" class="empty">00</strong><span>Ready to encode</span></div>
+    </header>
+
+    <main class="steps">
+      <section class="step red" id="stepLoad">
+        <div class="step-head">
+          <h2><span class="step-no">1A</span>Load Grades</h2>
+          <span class="done-mark"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg>Done</span>
+        </div>
+        <p class="hint">For an Excel file already in AMAES order. Blank grades are dropped.</p>
+        <form id="uploadForm">
+          <label for="excelFile">Excel file with a Grade column</label>
+          <input id="excelFile" type="file" accept=".xlsx,.xls" required />
+          <div class="actions"><button type="submit" class="btn">Load Grades</button></div>
+        </form>
+        <p class="message" id="message">No file loaded.</p>
+      </section>
+
+      <section class="step blue" id="stepMatch">
+        <div class="step-head">
+          <h2><span class="step-no">1B</span>Match &amp; Sort</h2>
+          <span class="done-mark"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg>Done</span>
+        </div>
+        <p class="hint">Puts a messy class record in AMAES order. Check "Matched Excel Name" in the ordered list before encoding.</p>
+        <form id="matchForm">
+          <label for="matchExcelFile">Unorganized Excel file</label>
+          <input id="matchExcelFile" type="file" accept=".xlsx,.xls" required />
+          <label for="systemTextFile">AMAES name list (.txt, one name per line)</label>
+          <input id="systemTextFile" type="file" accept=".txt" required />
+          <div class="actions">
+            <button type="submit" class="btn">Match &amp; Sort</button>
+            <button type="button" class="btn secondary" id="orderedDownload" disabled>Ordered list</button>
+            <button type="button" class="btn secondary" id="missingDownload" disabled>Missing names</button>
+          </div>
+        </form>
+        <p class="message" id="matchMessage">No matched file yet.</p>
+      </section>
+
+      <section class="step green" id="stepEncode">
+        <div class="step-head">
+          <h2><span class="step-no">2</span>Encode in AMAES</h2>
+        </div>
+        <label for="gradeList">Grades to paste (comma-separated, an empty slot skips a row)</label>
+        <textarea id="gradeList" readonly rows="3" placeholder="Load or match a file first."></textarea>
+        <p class="hint" style="margin-top:8px">Source: <strong id="fileName">none yet</strong></p>
+        <div class="actions">
+          <button type="button" class="btn" id="copyBtn" disabled>Copy Grades</button>
+          <a class="btn secondary bookmark" id="bookmarklet" href="#" draggable="true">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 2h8v12l-4-3-4 3z"/></svg>AMAES Encoder
+          </a>
+        </div>
+        <ol class="howto">
+          <li>One time only: drag <strong>AMAES Encoder</strong> to your bookmarks bar (Ctrl+Shift+B shows it; Cmd+Shift+B on Mac).</li>
+          <li>Click <strong>Copy Grades</strong>.</li>
+          <li>In AMAES, click <strong>EDIT ON</strong>, then the first IL cell so its value is highlighted.</li>
+          <li>Click the <strong>AMAES Encoder</strong> bookmark, paste (Ctrl+V, or Cmd+V on Mac), and press OK.</li>
+        </ol>
+        <p class="timing">Per row: 1.5 s after save, 0.3 s after moving down, 0.5 s after edit mode. Try a few rows first.</p>
+        <div class="stop-row">
+          <span>To stop, press Esc or click Stop on the AMAES page.</span>
+        </div>
+      </section>
+    </main>
+
+    <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+    <script src="match.js"></script>
+    <script src="encoder.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
