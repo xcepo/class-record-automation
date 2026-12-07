@@ -17,13 +17,13 @@ Manual grade encoding is slow, repetitive, and prone to copy-paste mistakes. Thi
 
 ## Run It
 
-Open `index.html` in Chrome, Edge or Safari, on Windows or Mac, either by double-clicking it or by hosting the folder (for example on GitHub Pages). The page needs internet once to load the Excel library from the SheetJS CDN. Student files are read inside the browser and are never uploaded.
+Open `app.html` in Chrome, Edge or Safari, on Windows or Mac, either by double-clicking it or by hosting the folder (for example on GitHub Pages). The page needs internet once to load the Excel library from the SheetJS CDN. Student files are read inside the browser and are never uploaded.
 
 ## Share With Colleagues
 
 | What to send | Who it's for | How they use it |
 |------|------|------|
-| `release/ClassRecordAutomation-browser.zip` (10 KB) | Anyone, Windows or Mac | Unzip, double-click `index.html` |
+| `release/ClassRecordAutomation-browser.zip` (10 KB) | Anyone, Windows or Mac | Unzip, double-click `app.html` |
 | A hosted link (GitHub Pages or Netlify) | Anyone, nothing to download | Open the link |
 | `release/ClassRecordAutomation.zip` | Windows desktop app | Unzip, run the .exe (SmartScreen: More info > Run anyway) |
 | `release/ClassRecordAutomation-mac-arm64.zip` | Mac M1–M5 desktop app | See [desktop/MAC_BUILD_INSTRUCTIONS.md](desktop/MAC_BUILD_INSTRUCTIONS.md) |
@@ -44,7 +44,8 @@ For each grade, the encoder repeats the old desktop key sequence: type the grade
 
 | File | Purpose |
 |------|---------|
-| `index.html`, `style.css`, `app.js` | The web page |
+| `index.html` | Landing page with downloads and setup steps |
+| `app.html`, `style.css`, `app.js` | The tool |
 | `match.js` | Column detection, fuzzy matching, grade formatting (no DOM) |
 | `encoder.js` | The bookmarklet that runs inside the AMAES tab |
 | `test.js` | `node test.js` runs logic and bookmarklet checks |

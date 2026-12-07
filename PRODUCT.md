@@ -19,7 +19,7 @@ It works from the teacher's real files (messy class records plus the AMAES name 
 - Inputs: a class record Excel file (either an already ordered sheet with a `Grade` column, or an unorganized record where the name and final-grade columns are detected), plus a .txt export of the AMAES name list, one name per line.
 - Outputs: `ordered_list.xlsx` (with matched Excel name and score for review) and `missing_students.xlsx`.
 - Encoding: in AMAES the teacher clicks EDIT ON, highlights the first IL cell, then starts the encoder. Each row is typed, saved with Enter, followed by Down, then Enter. Esc or Stop interrupts.
-- Two builds share one UI: a browser version (index.html plus an AMAES Encoder bookmarklet) and a desktop fallback (Flask plus PyAutoGUI, packaged as a Windows .exe, started with F9).
+- Two builds share one UI: a browser version (app.html plus an AMAES Encoder bookmarklet) and a desktop fallback (Flask plus PyAutoGUI, packaged as a Windows .exe, started with F9).
 
 ## Capabilities and Constraints
 - Grades are cut to 2 decimals and never rounded up. Non-numeric marks (INC, DRP) pass through as typed.

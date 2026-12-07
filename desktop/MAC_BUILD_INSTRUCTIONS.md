@@ -2,7 +2,7 @@
 
 ## Easiest: use the browser version
 
-The browser version (`index.html` at the project root) works on any Mac in Chrome, Edge or Safari, with nothing to build or install. On a Mac, show the bookmarks bar with Cmd+Shift+B (Safari: View > Show Favorites Bar), drag **AMAES Encoder** onto it, and paste grades with Cmd+V.
+The browser version (`app.html` at the project root) works on any Mac in Chrome, Edge or Safari, with nothing to build or install. On a Mac, show the bookmarks bar with Cmd+Shift+B (Safari: View > Show Favorites Bar), drag **AMAES Encoder** onto it, and paste grades with Cmd+V.
 
 ## Desktop app for Mac
 

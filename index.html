@@ -4,86 +4,145 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Class Record Automation</title>
+    <meta name="description" content="Turn class record Excel files into grades encoded in AMAES. Free, runs on Windows and Mac, files never leave your computer." />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@900&family=Lexend:wght@400;600;700&display=swap" />
     <link rel="stylesheet" href="style.css" />
+    <style>
+      .hero { padding: 64px 48px 56px; background: var(--board); color: var(--board-text); }
+      .hero-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1.4fr 1fr; gap: 48px; align-items: center; }
+      .hero h1 { margin: 0; font-size: clamp(32px, 4.4vw, 54px); line-height: 1.08; letter-spacing: -0.01em; max-width: 18ch; }
+      .hero p { margin: 18px 0 0; font-size: 17px; color: var(--board-muted); max-width: 52ch; }
+      .hero .actions { margin-top: 28px; }
+      .btn.yellow { --team: var(--yellow); color: var(--ink); }
+      .btn.on-dark { color: var(--board-text); border-color: var(--board-text); background: transparent; }
+      .btn.on-dark:hover { background: #22252b; filter: none; }
+      .board-steps { display: grid; gap: 1px; background: var(--board-line); border: 1px solid var(--board-line); }
+      .board-steps div { display: grid; grid-template-columns: 64px 1fr; align-items: center; gap: 16px; padding: 16px 20px; background: var(--board); }
+      .board-steps b { font: 900 56px/1 var(--display); text-align: center; }
+      .board-steps span { font-weight: 600; }
+      .board-steps small { display: block; font-weight: 400; color: var(--board-muted); font-size: 13px; }
+      .wrap { max-width: 1200px; margin: 0 auto; padding: 56px 48px 0; }
+      .wrap h2.section { margin: 0 0 8px; font-size: 28px; line-height: 1.2; }
+      .wrap p.lead { margin: 0 0 28px; color: var(--muted); max-width: 64ch; }
+      .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; align-items: stretch; }
+      .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
+      .step p { margin: 0 0 12px; font-size: 14px; color: var(--muted); }
+      .step .actions { margin-top: 8px; }
+      .tag { display: inline-block; margin-left: 6px; padding: 3px 8px; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink); background: var(--yellow); border-radius: 4px; vertical-align: middle; }
+      .meta { font-size: 13px; color: var(--muted); }
+      ol.howto li + li { margin-top: 2px; }
+      .step h3 { margin: 18px 0 4px; font-size: 15px; }
+      footer { max-width: 1200px; margin: 56px auto 0; padding: 24px 48px 40px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); }
+      @media (max-width: 1080px) {
+        .hero-inner { grid-template-columns: 1fr; }
+        .grid3 { grid-template-columns: 1fr 1fr; }
+      }
+      @media (max-width: 720px) {
+        .hero { padding: 40px 16px; }
+        .wrap { padding: 40px 16px 0; }
+        .grid3, .grid2 { grid-template-columns: 1fr; }
+        footer { padding: 24px 16px 32px; }
+      }
+    </style>
   </head>
   <body>
-    <header class="board">
-      <div>
-        <h1>Class Record Automation</h1>
-        <p>Runs in your browser. Files stay on this computer.</p>
+    <header class="hero">
+      <div class="hero-inner">
+        <div>
+          <h1>Encode class record grades into AMAES without typing them one by one.</h1>
+          <p>Load your class record Excel file, let it sort grades into the AMAES name order, check who is missing, then let it type the grades in for you. Free, for Windows and Mac. Your files never leave your computer.</p>
+          <div class="actions">
+            <a class="btn yellow" href="app.html">Open in your browser</a>
+            <a class="btn on-dark" href="#download">Download</a>
+          </div>
+        </div>
+        <div class="board-steps" aria-label="How it works">
+          <div><b style="color:#ff6b7d">1</b><span>Load or match<small>Excel class record + AMAES name list</small></span></div>
+          <div><b style="color:#7fb0ff">2</b><span>Review<small>See matched and missing students first</small></span></div>
+          <div><b style="color:var(--tally-ok)">3</b><span>Encode<small>It types each grade into AMAES for you</small></span></div>
+        </div>
       </div>
-      <div class="tally ok"><strong id="tMatched" class="empty">--</strong><span>Matched</span></div>
-      <div class="tally miss"><strong id="tMissing" class="empty">--</strong><span>Missing</span></div>
-      <div class="tally ready"><strong id="tReady" class="empty">00</strong><span>Ready to encode</span></div>
     </header>
 
-    <main class="steps">
-      <section class="step red" id="stepLoad">
-        <div class="step-head">
-          <h2><span class="step-no">1A</span>Load Grades</h2>
-          <span class="done-mark"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg>Done</span>
+    <main>
+      <section class="wrap" id="download">
+        <h2 class="section">Download</h2>
+        <p class="lead">Most teachers only need the browser version. It works the same on Windows and Mac and needs nothing installed.</p>
+        <div class="grid3">
+          <article class="step green">
+            <div class="step-head"><h2>Browser version <span class="tag">Recommended</span></h2></div>
+            <p>Windows and Mac. Chrome, Edge or Safari. About 10 KB.</p>
+            <div class="actions">
+              <a class="btn" href="https://github.com/xcepo/class-record-automation/releases/latest/download/ClassRecordAutomation-browser.zip">Download zip</a>
+              <a class="btn secondary" href="app.html">Use online</a>
+            </div>
+          </article>
+          <article class="step blue">
+            <div class="step-head"><h2>Windows app</h2></div>
+            <p>Desktop app for Windows 10 and 11. Start encoding with the F9 key. About 45 MB.</p>
+            <div class="actions">
+              <a class="btn" href="https://github.com/xcepo/class-record-automation/releases/latest/download/ClassRecordAutomation.zip">Download for Windows</a>
+            </div>
+          </article>
+          <article class="step red">
+            <div class="step-head"><h2>Mac app</h2></div>
+            <p>Desktop app for Apple Silicon Macs (M1 to M5). Older Intel Macs should use the browser version.</p>
+            <div class="actions">
+              <a class="btn" href="https://github.com/xcepo/class-record-automation/releases/latest/download/ClassRecordAutomation-mac-arm64.zip">Download for Mac</a>
+            </div>
+          </article>
         </div>
-        <p class="hint">For an Excel file already in AMAES order. Blank grades are dropped.</p>
-        <form id="uploadForm">
-          <label for="excelFile">Excel file with a Grade column</label>
-          <input id="excelFile" type="file" accept=".xlsx,.xls" required />
-          <div class="actions"><button type="submit" class="btn">Load Grades</button></div>
-        </form>
-        <p class="message" id="message">No file loaded.</p>
       </section>
 
-      <section class="step blue" id="stepMatch">
-        <div class="step-head">
-          <h2><span class="step-no">1B</span>Match &amp; Sort</h2>
-          <span class="done-mark"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg>Done</span>
+      <section class="wrap" id="setup">
+        <h2 class="section">Set up</h2>
+        <p class="lead">Do this once. After that, encoding a class takes a few clicks.</p>
+        <div class="grid2">
+          <article class="step blue">
+            <div class="step-head"><h2>Windows</h2></div>
+            <h3>Browser version</h3>
+            <ol class="howto">
+              <li>Unzip the download and double-click <strong>app.html</strong> (or click <strong>Use online</strong>).</li>
+              <li>Press <strong>Ctrl+Shift+B</strong> to show the bookmarks bar, then drag the <strong>AMAES Encoder</strong> button onto it.</li>
+              <li>Load or match your Excel file, then click <strong>Copy Grades</strong>.</li>
+              <li>In AMAES, click <strong>EDIT ON</strong> and click the first IL cell.</li>
+              <li>Click the <strong>AMAES Encoder</strong> bookmark, press <strong>Ctrl+V</strong>, then OK. Press <strong>Esc</strong> to stop.</li>
+            </ol>
+            <h3>Windows app</h3>
+            <ol class="howto">
+              <li>Unzip and double-click <strong>ClassRecordAutomation.exe</strong>.</li>
+              <li>If Windows shows "Windows protected your PC", click <strong>More info</strong>, then <strong>Run anyway</strong>.</li>
+              <li>Keep the black window open. The app opens in your browser.</li>
+              <li>Load your file, click <strong>Start Automation</strong>, click the first IL cell in AMAES, then press <strong>F9</strong>.</li>
+            </ol>
+          </article>
+          <article class="step red">
+            <div class="step-head"><h2>Mac</h2></div>
+            <h3>Browser version</h3>
+            <ol class="howto">
+              <li>Unzip the download and double-click <strong>app.html</strong> (or click <strong>Use online</strong>).</li>
+              <li>Press <strong>Cmd+Shift+B</strong> to show the bookmarks bar (Safari: View &gt; Show Favorites Bar), then drag the <strong>AMAES Encoder</strong> button onto it.</li>
+              <li>Load or match your Excel file, then click <strong>Copy Grades</strong>.</li>
+              <li>In AMAES, click <strong>EDIT ON</strong> and click the first IL cell.</li>
+              <li>Click the <strong>AMAES Encoder</strong> bookmark, press <strong>Cmd+V</strong>, then OK. Press <strong>Esc</strong> to stop.</li>
+            </ol>
+            <h3>Mac app (M1 to M5)</h3>
+            <ol class="howto">
+              <li>Unzip and double-click <strong>ClassRecordAutomation-mac-arm64</strong>.</li>
+              <li>If macOS blocks it, open <strong>System Settings &gt; Privacy &amp; Security</strong> and click <strong>Open Anyway</strong>.</li>
+              <li>In <strong>Privacy &amp; Security &gt; Accessibility</strong>, turn on <strong>Terminal</strong> so the app can type into AMAES.</li>
+              <li>Load your file, click <strong>Start Automation</strong>, then within 5 seconds click the first IL cell in AMAES.</li>
+            </ol>
+          </article>
         </div>
-        <p class="hint">Puts a messy class record in AMAES order. Check "Matched Excel Name" in the ordered list before encoding.</p>
-        <form id="matchForm">
-          <label for="matchExcelFile">Unorganized Excel file</label>
-          <input id="matchExcelFile" type="file" accept=".xlsx,.xls" required />
-          <label for="systemTextFile">AMAES name list (.txt, one name per line)</label>
-          <input id="systemTextFile" type="file" accept=".txt" required />
-          <div class="actions">
-            <button type="submit" class="btn">Match &amp; Sort</button>
-            <button type="button" class="btn secondary" id="orderedDownload" disabled>Ordered list</button>
-            <button type="button" class="btn secondary" id="missingDownload" disabled>Missing names</button>
-          </div>
-        </form>
-        <p class="message" id="matchMessage">No matched file yet.</p>
-      </section>
-
-      <section class="step green" id="stepEncode">
-        <div class="step-head">
-          <h2><span class="step-no">2</span>Encode in AMAES</h2>
-        </div>
-        <label for="gradeList">Grades to paste (comma-separated, an empty slot skips a row)</label>
-        <textarea id="gradeList" readonly rows="3" placeholder="Load or match a file first."></textarea>
-        <p class="hint" style="margin-top:8px">Source: <strong id="fileName">none yet</strong></p>
-        <div class="actions">
-          <button type="button" class="btn" id="copyBtn" disabled>Copy Grades</button>
-          <a class="btn secondary bookmark" id="bookmarklet" href="#" draggable="true">
-            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 2h8v12l-4-3-4 3z"/></svg>AMAES Encoder
-          </a>
-        </div>
-        <ol class="howto">
-          <li>One time only: drag <strong>AMAES Encoder</strong> to your bookmarks bar (Ctrl+Shift+B shows it; Cmd+Shift+B on Mac).</li>
-          <li>Click <strong>Copy Grades</strong>.</li>
-          <li>In AMAES, click <strong>EDIT ON</strong>, then the first IL cell so its value is highlighted.</li>
-          <li>Click the <strong>AMAES Encoder</strong> bookmark, paste (Ctrl+V, or Cmd+V on Mac), and press OK.</li>
-        </ol>
-        <p class="timing">Per row: 1.5 s after save, 0.3 s after moving down, 0.5 s after edit mode. Try a few rows first.</p>
-        <div class="stop-row">
-          <span>To stop, press Esc or click Stop on the AMAES page.</span>
-        </div>
+        <p class="meta" style="margin-top:20px">Try a few rows first and check AMAES before you save. Always review the missing names list before encoding.</p>
       </section>
     </main>
 
-    <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
-    <script src="match.js"></script>
-    <script src="encoder.js"></script>
-    <script src="app.js"></script>
+    <footer>
+      Class Record Automation runs entirely on your computer. Excel files and grades are never uploaded anywhere. Use fake data when showing it to others.
+    </footer>
   </body>
 </html>

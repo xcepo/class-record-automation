@@ -1,4 +1,4 @@
-// Pure grade logic (no DOM). Loaded by index.html and by test.js under Node.
+// Pure grade logic (no DOM). Loaded by app.html and by test.js under Node.
 const MATCH_CUTOFF = 85;
 
 function formatGrade(value) {

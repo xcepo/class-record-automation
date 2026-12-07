@@ -1,13 +1,13 @@
 ---
 version: 1
 slug: "index-html"
-primary_target: "index.html"
+primary_target: "app.html"
 related_targets: ["desktop/templates/index.html"]
 ---
 
 # Surface: main tool screen
 
-Scope: the single screen of Class Record Automation (browser index.html, and the desktop Flask template that mirrors it). Visitor mode: Operate.
+Scope: the single screen of Class Record Automation (browser app.html, and the desktop Flask template that mirrors it). Visitor mode: Operate.
 
 Audience and job: teachers and staff at the school, at grading time, turning a class record Excel file into grades typed into AMAES. Task order: load grades (1A) or match & sort (1B), review missing names, then copy grades and run the AMAES Encoder (browser) or Start + F9 (desktop).
 
