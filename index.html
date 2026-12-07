@@ -145,12 +145,11 @@
       Class Record Automation runs entirely on your computer. Excel files and grades are never uploaded anywhere. Use fake data when showing it to others.
     </footer>
     <script>
-      // Disable download buttons whose file is not in release/ yet (e.g. the Mac build).
+      // Use the local release/ file when served by serve.bat; otherwise (GitHub Pages) use the GitHub release.
+      const GH = "https://github.com/xcepo/class-record-automation/releases/latest/download/";
       for (const a of document.querySelectorAll("a[href^=\"release/\"]")) {
-        fetch(a.href, { method: "HEAD" }).then((r) => { if (!r.ok) throw 0; }).catch(() => {
-          a.classList.add("disabled");
-          a.textContent = "Not available yet";
-        });
+        const name = a.getAttribute("href").slice("release/".length);
+        fetch(a.href, { method: "HEAD" }).then((r) => { if (!r.ok) throw 0; }).catch(() => { a.href = GH + name; });
       }
     </script>
   </body>
