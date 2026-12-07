@@ -8,7 +8,7 @@ function amaesEncoder() {
   const grades = raw.trim().split(",").map(function (g) { return g.trim(); });
   window.__craRunning = true;
 
-  const T = { save: 1500, down: 300, edit: 500 };
+  const T = { type: 80, save: 1500, down: 300, edit: 500 };
   const sleep = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
   const codes = { Enter: 13, ArrowDown: 40 };
   let stop = false;
@@ -65,6 +65,25 @@ function amaesEncoder() {
     el.dispatchEvent(new Event("input", { bubbles: true }));
     el.dispatchEvent(new Event("change", { bubbles: true }));
   };
+  const typeText = async function (el, v) {
+    if (el.select) el.select(); else document.execCommand("selectAll");
+    for (const ch of v) {
+      const c = ch.charCodeAt(0);
+      const down = { ".": 190, "-": 189 }[ch] || ch.toUpperCase().charCodeAt(0);
+      const kd = { key: ch, keyCode: down, which: down, bubbles: true, cancelable: true };
+      const kp = { key: ch, keyCode: c, which: c, charCode: c, bubbles: true, cancelable: true };
+      const t = document.activeElement || el;
+      if (t.dispatchEvent(new KeyboardEvent("keydown", kd)) && t.dispatchEvent(new KeyboardEvent("keypress", kp))) {
+        document.execCommand("insertText", false, ch);
+      }
+      t.dispatchEvent(new KeyboardEvent("keyup", kd));
+      await sleep(T.type);
+    }
+    const t = document.activeElement || el;
+    const got = "value" in t ? t.value : t.textContent;
+    const same = isNaN(v) ? String(got).trim() === v : parseFloat(String(got).replace(/[^0-9.\-]/g, "")) === parseFloat(v);
+    if (!same) setValue(t, v);
+  };
   const below = function (el) {
     const td = el.closest && el.closest("td,th");
     const next = td && td.parentElement.nextElementSibling;
@@ -94,9 +113,8 @@ function amaesEncoder() {
           done = i + 1;
           continue;
         }
-        const el = document.activeElement;
-        setValue(el, g);
-        key(el, "Enter");
+        await typeText(document.activeElement, g);
+        key(document.activeElement, "Enter");
         await sleep(T.save);
         done = i + 1;
         if (last) break;
