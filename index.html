@@ -146,10 +146,15 @@
     </footer>
     <script>
       // Use the local release/ file when served by serve.bat; otherwise (GitHub Pages) use the GitHub release.
-      const GH = "https://github.com/xcepo/class-record-automation/releases/latest/download/";
+      const assets = fetch("https://api.github.com/repos/xcepo/class-record-automation/releases/latest")
+        .then((r) => r.json()).then((rel) => rel.assets || []).catch(() => []);
       for (const a of document.querySelectorAll("a[href^=\"release/\"]")) {
         const name = a.getAttribute("href").slice("release/".length);
-        fetch(a.href, { method: "HEAD" }).then((r) => { if (!r.ok) throw 0; }).catch(() => { a.href = GH + name; });
+        fetch(a.href, { method: "HEAD" }).then((r) => { if (!r.ok) throw 0; }).catch(async () => {
+          const asset = (await assets).find((x) => x.name === name);
+          if (asset) a.href = asset.browser_download_url;
+          else { a.classList.add("disabled"); a.textContent = "Not available yet"; }
+        });
       }
     </script>
   </body>
