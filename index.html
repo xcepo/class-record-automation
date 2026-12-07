@@ -75,7 +75,7 @@
             <div class="step-head"><h2>Browser version <span class="tag">Recommended</span></h2></div>
             <p>Windows and Mac. Chrome, Edge or Safari. About 10 KB.</p>
             <div class="actions">
-              <a class="btn" href="https://github.com/xcepo/class-record-automation/releases/latest/download/ClassRecordAutomation-browser.zip">Download zip</a>
+              <a class="btn" href="release/ClassRecordAutomation-browser.zip">Download zip</a>
               <a class="btn secondary" href="app.html">Use online</a>
             </div>
           </article>
@@ -83,14 +83,14 @@
             <div class="step-head"><h2>Windows app</h2></div>
             <p>Desktop app for Windows 10 and 11. Start encoding with the F9 key. About 45 MB.</p>
             <div class="actions">
-              <a class="btn" href="https://github.com/xcepo/class-record-automation/releases/latest/download/ClassRecordAutomation.zip">Download for Windows</a>
+              <a class="btn" href="release/ClassRecordAutomation.zip">Download for Windows</a>
             </div>
           </article>
           <article class="step red">
             <div class="step-head"><h2>Mac app</h2></div>
             <p>Desktop app for Apple Silicon Macs (M1 to M5). Older Intel Macs should use the browser version.</p>
             <div class="actions">
-              <a class="btn" href="https://github.com/xcepo/class-record-automation/releases/latest/download/ClassRecordAutomation-mac-arm64.zip">Download for Mac</a>
+              <a class="btn" href="release/ClassRecordAutomation-mac-arm64.zip">Download for Mac</a>
             </div>
           </article>
         </div>
@@ -144,5 +144,14 @@
     <footer>
       Class Record Automation runs entirely on your computer. Excel files and grades are never uploaded anywhere. Use fake data when showing it to others.
     </footer>
+    <script>
+      // Disable download buttons whose file is not in release/ yet (e.g. the Mac build).
+      for (const a of document.querySelectorAll("a[href^=\"release/\"]")) {
+        fetch(a.href, { method: "HEAD" }).then((r) => { if (!r.ok) throw 0; }).catch(() => {
+          a.classList.add("disabled");
+          a.textContent = "Not available yet";
+        });
+      }
+    </script>
   </body>
 </html>
