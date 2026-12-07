@@ -3,33 +3,53 @@
 // Must stay self-contained: no outside variables, no line comments inside the function.
 function amaesEncoder() {
   if (window.__craRunning) { alert("The grade encoder is already running."); return; }
-  const start = document.activeElement;
-  if (!start || start === document.body) {
-    alert("Click EDIT ON, click the first IL cell so its value is highlighted, then click this bookmark.");
-    return;
-  }
   const raw = prompt("Paste the grades copied from Class Record Automation (Ctrl+V, or Cmd+V on Mac), then press OK:");
   if (!raw || !raw.trim()) return;
   const grades = raw.trim().split(",").map(function (g) { return g.trim(); });
-  start.focus();
+  window.__craRunning = true;
 
   const T = { save: 1500, down: 300, edit: 500 };
   const sleep = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
   const codes = { Enter: 13, ArrowDown: 40 };
   let stop = false;
+  let waiting = true;
 
   const box = document.createElement("div");
-  box.style.cssText = "position:fixed;z-index:2147483647;right:16px;bottom:16px;max-width:320px;background:#14213d;color:#fff;font:600 14px/1.4 Segoe UI,Arial,sans-serif;padding:12px 14px;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.35)";
+  box.style.cssText = "position:fixed;z-index:2147483647;right:16px;bottom:16px;max-width:320px;background:#14161a;color:#fff;font:600 14px/1.4 Lexend,Segoe UI,Arial,sans-serif;padding:12px 14px;border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.35)";
   const txt = document.createElement("div");
   const btn = document.createElement("button");
-  btn.textContent = "Stop (Esc)";
-  btn.style.cssText = "margin-top:8px;padding:6px 12px;border:0;border-radius:8px;background:#c0342b;color:#fff;font-weight:700;cursor:pointer";
+  btn.style.cssText = "margin-top:8px;padding:6px 12px;border:2px solid #ff6b7d;border-radius:6px;background:transparent;color:#ff6b7d;font-weight:700;cursor:pointer";
   btn.onmousedown = function (e) { e.preventDefault(); };
-  btn.onclick = function () { stop = true; };
   box.append(txt, btn);
   document.body.append(box);
-  const onKey = function (e) { if (e.isTrusted && e.key === "Escape") stop = true; };
+
+  const finish = function () {
+    window.__craRunning = false;
+    document.removeEventListener("keydown", onKey, true);
+    btn.textContent = "Close";
+    btn.onclick = function () { box.remove(); };
+  };
+  const arm = function (note) {
+    txt.textContent = (note ? note + " " : "") + grades.length + " grades ready. Click EDIT ON, click the first IL cell so its value is highlighted, then press F9.";
+    btn.textContent = "Cancel (Esc)";
+    btn.onclick = function () { box.remove(); finish(); };
+  };
+  const onKey = function (e) {
+    if (e.key === "Escape") {
+      if (waiting) { box.remove(); finish(); } else stop = true;
+    } else if (e.key === "F9" && waiting) {
+      e.preventDefault();
+      e.stopPropagation();
+      const el = document.activeElement;
+      if (!el || el === document.body) { arm("Click the first IL cell first."); return; }
+      waiting = false;
+      btn.textContent = "Stop (Esc)";
+      btn.onclick = function () { stop = true; };
+      run();
+    }
+  };
   document.addEventListener("keydown", onKey, true);
+  arm("");
 
   const key = function (el, k) {
     ["keydown", "keypress", "keyup"].forEach(function (type) {
@@ -61,8 +81,7 @@ function amaesEncoder() {
     }
   };
 
-  (async function () {
-    window.__craRunning = true;
+  const run = async function () {
     let done = 0;
     try {
       for (let i = 0; i < grades.length; i++) {
@@ -89,10 +108,7 @@ function amaesEncoder() {
     } catch (err) {
       txt.textContent = "Error on row " + (done + 1) + ": " + err.message;
     } finally {
-      window.__craRunning = false;
-      document.removeEventListener("keydown", onKey, true);
-      btn.textContent = "Close";
-      btn.onclick = function () { box.remove(); };
+      finish();
     }
-  })();
+  };
 }

@@ -34,8 +34,8 @@ The Mac zip has to be built on a Mac or by the GitHub workflow in `.github/workf
 
 1. One time only: drag the green **AMAES Encoder** button onto your bookmarks bar.
 2. Load grades (1A) or Match & Sort (1B), then click **Copy Grades**.
-3. In AMAES, click **EDIT ON**, then click the first IL cell so its value is highlighted.
-4. Click the **AMAES Encoder** bookmark, paste with Ctrl+V, and press OK.
+3. In AMAES Class Record, click the **AMAES Encoder** bookmark, paste with Ctrl+V (Cmd+V on Mac), and press OK.
+4. Click **EDIT ON**, click the first IL cell so its value is highlighted, then press **F9** to start.
 5. Press Esc or click Stop to interrupt. Test on a few rows first.
 
 For each grade, the encoder repeats the old desktop key sequence: type the grade, press Enter to save, press Down, then press Enter to edit the next cell. The timing is the same: 1.5 s after save, 0.3 s after Down, 0.5 s after edit.
